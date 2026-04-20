@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#020b14">
+
+<title>Kali Academy | تعلم كالي لينكس والأمن السيبراني بالعربي</title>
+
+<meta name="description" content="Kali Academy منصة عربية متخصصة في تعلم Kali Linux والأمن السيبراني خطوة بخطوة. شروحات احترافية، 500 أمر موثق، 100 درس تعليمي، أدوات عملية، وسيناريوهات تنفيذ واقعية.">
+<meta name="keywords" content="Kali Linux, الأمن السيبراني, اختبار الاختراق, دروس كالي لينكس بالعربي, أوامر لينكس, أدوات الهاكر الأخلاقي">
+
+<meta name="author" content="Kali Academy">
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<link rel="canonical" href="https://kali-academy.github.io/">
+<link rel="alternate" hreflang="ar" href="https://kali-academy.github.io/">
+
+<link rel="icon" type="image/svg+xml" href="images/logo-brand.svg">
+
+<meta property="og:title" content="Kali Academy - تعلم كالي لينكس والأمن السيبراني">
+<meta property="og:description" content="تعلم Kali Linux واختبار الاختراق والأمن السيبراني بالعربي مع شرح عملي وأدوات احترافية.">
+<meta property="og:image" content="https://kali-academy.github.io/images/logo-brand.svg">
+<meta property="og:image:alt" content="شعار Kali Academy">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kali-academy.github.io/">
+<meta property="og:site_name" content="Kali Academy">
+<meta property="og:locale" content="ar_AR">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kali Academy | تعلم كالي لينكس والأمن السيبراني بالعربي">
+<meta name="twitter:description" content="تعلم الأمن السيبراني عمليًا: 500 أمر موثق، 100 درس، وخطوات تنفيذية واضحة.">
+<meta name="twitter:image" content="https://kali-academy.github.io/images/logo-brand.svg">
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/enhanced.css">
+<link rel="stylesheet" href="css/cyber-theme.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "EducationalOrganization",
+      "name": "Kali Academy",
+      "url": "https://kali-academy.github.io/",
+      "logo": "https://kali-academy.github.io/images/logo-brand.svg",
+      "description": "منصة عربية لتعلم Kali Linux والأمن السيبراني خطوة بخطوة.",
+      "sameAs": [
+        "https://kali-academy.github.io/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "name": "Kali Academy",
+      "url": "https://kali-academy.github.io/",
+      "inLanguage": "ar",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://kali-academy.github.io/commands.html?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="grid-bg">
+
+<canvas id="matrix-canvas"></canvas>
+
+<!-- DISCLAIMER - يُحمّل أولاً -->
+<script defer src="js/disclaimer.js"></script>
+<script defer src="js/social-bar.js"></script>
+<script defer src="js/free-offer.js"></script>
+<script defer src="js/site-init.js"></script>
+
+<!-- HEADER -->
+<header class="site-header">
+  <a href="index.html" class="logo">
+    <div class="logo-icon"><img src="images/logo-brand.svg" alt="Kali Academy Logo" style="width:44px;height:44px;object-fit:contain;"></div>
+    <div>
+      <span class="logo-text">KALI ACADEMY</span>
+      <span class="logo-sub">CYBER SECURITY LEARNING</span>
+    </div>
+  </a>
+  
+  <ul class="nav-menu">
+    <li><a href="index.html" class="nav-link active"><i class="fas fa-home"></i> <span data-i18n="navHome">الرئيسية</span></a></li>
+    <li><a href="commands.html" class="nav-link"><i class="fas fa-terminal"></i> <span data-i18n="navCommands">الأوامر</span></a></li>
+    <li><a href="tutorials.html" class="nav-link"><i class="fas fa-book-open"></i> <span data-i18n="navTutorials">الدروس</span></a></li>
+    <li><a href="steps.html" class="nav-link"><i class="fas fa-list-ol"></i> <span data-i18n="navSteps">السيناريوهات التطبيقية</span></a></li>
+    <li><a href="tools.html" class="nav-link"><i class="fas fa-tools"></i> <span data-i18n="navTools">الأدوات</span></a></li>
+    <li><a href="articles.html" class="nav-link"><i class="fas fa-newspaper"></i> <span data-i18n="navArticles">المقالات</span></a></li>
+    <li><a href="terminal.html" class="nav-link" style="color:#0ff;border:1px solid rgba(0,255,255,0.3);border-radius:8px;padding:4px 12px;"><i class="fas fa-terminal"></i> <span>Terminal</span></a></li>
+    <li>
+      <a href="#" class="nav-link" data-share-button data-share-title="Kali Academy" data-share-text="تعرف على Kali Academy لتعلم الأمن السيبراني" onclick="return false;">
+        <i class="fas fa-share-alt"></i> <span data-i18n="shareSite">مشاركة</span>
+      </a>
+    </li>
+
+  </ul>
+  
+  <div class="header-status">
+    <div class="status-dot"></div>
+    <span>SYSTEM ONLINE</span>
+  </div>
+  
+  <div class="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu">
+  <a href="index.html" class="nav-link mobile-nav-link"><i class="fas fa-home"></i> <span data-i18n="navHome">الرئيسية</span></a>
+  <a href="commands.html" class="nav-link mobile-nav-link"><i class="fas fa-terminal"></i> <span data-i18n="navCommands">الأوامر</span></a>
+  <a href="tutorials.html" class="nav-link mobile-nav-link"><i class="fas fa-book-open"></i> <span data-i18n="navTutorials">الدروس</span></a>
+  <a href="steps.html" class="nav-link mobile-nav-link"><i class="fas fa-list-ol"></i> <span data-i18n="navSteps">السيناريوهات التطبيقية</span></a>
+  <a href="tools.html" class="nav-link mobile-nav-link"><i class="fas fa-tools"></i> <span data-i18n="navTools">الأدوات</span></a>
+  <a href="articles.html" class="nav-link mobile-nav-link"><i class="fas fa-newspaper"></i> <span data-i18n="navArticles">المقالات</span></a>
+  <a href="terminal.html" class="nav-link mobile-nav-link" style="color:#0ff;"><i class="fas fa-terminal"></i> Terminal</a>
+  <a href="#" class="nav-link mobile-nav-link" data-share-button data-share-title="Kali Academy" data-share-text="تعرف على Kali Academy لتعلم الأمن السيبراني" onclick="return false;"><i class="fas fa-share-alt"></i> <span data-i18n="shareSite">مشاركة الموقع</span></a>
+
+<a href="disclaimer-owner.html" class="nav-link mobile-nav-link" style="color:#ff9966;"><i class="fas fa-exclamation-triangle"></i> إخلاء المسؤولية</a>
+</div>
+
+<!-- MAIN CONTENT -->
+
+<div class="main-wrapper">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">
+      <i class="fas fa-shield-alt"></i>
+      KALI LINUX CYBERSECURITY ACADEMY
+    </div>
+    
+    <h1 class="hero-title">
+      <span class="title-line1">تعلّم الأمن السيبراني</span>
+      <span class="title-line2">KALI LINUX</span>
+      <span class="title-line3">من الصفر إلى الاحتراف</span>
+    </h1>
+    
+    <p class="hero-desc">
+      منصة تعليمية شاملة لتعلم نظام كالي لينكس والأمن السيبراني — تشمل أكثر من
+      <strong id="hero-count-commands" style="color: var(--primary);">500</strong> أمر موثق،
+      <strong id="hero-count-lessons" style="color: var(--primary);">100</strong> درس،
+      و<strong id="hero-count-tools" style="color: var(--primary);">500</strong> أداة،
+      مع شروحات تفصيلية، خطوات تطبيقية، ودروس تفاعلية لكل المستويات.
+    </p>
+    
+    <div class="hero-buttons">
+      <a href="commands.html" class="btn btn-primary">
+        <i class="fas fa-terminal"></i>
+        استكشف الأوامر
+      </a>
+      <a href="tutorials.html" class="btn btn-secondary">
+        <i class="fas fa-play-circle"></i>
+        ابدأ التعلم
+      </a>
+      <a href="steps.html" class="btn btn-accent">
+        <i class="fas fa-list-ol"></i>
+        السيناريوهات التطبيقية
+      </a>
+    </div>
+    
+    <!-- TERMINAL DEMO -->
+    <div class="terminal" style="max-width: 700px; margin: 3rem auto 0; animation: fadeInUp 0.8s ease 0.8s forwards; opacity: 0;">
+      <div class="terminal-header">
+        <div class="terminal-btn close"></div>
+        <div class="terminal-btn min"></div>
+        <div class="terminal-btn max"></div>
+        <span class="terminal-title">root@kali:~$</span>
+      </div>
+      <div class="terminal-body" id="demo-terminal">
+        <div class="terminal-line">
+          <span class="terminal-prompt">root@kali:~$</span>
+          <span class="terminal-cmd" id="typing-cmd"></span>
+          <span class="cursor" id="typing-cursor"></span>
+        </div>
+        <div id="terminal-output"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARTICLES MARQUEE BAR -->
+  <div class="articles-bar" style="
+    max-width: 1200px;
+    margin: 24px auto 0;
+    padding: 0 1.5rem;
+  ">
+    <div style="
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(90deg, rgba(0,255,65,0.04), rgba(4,22,40,0.9), rgba(255,100,0,0.04));
+      border: 1px solid rgba(0,255,65,0.15);
+      border-radius: 12px;
+      padding: 10px 18px;
+      overflow: hidden;
+    ">
+      <span style="
+        font-family: 'Share Tech Mono', monospace;
+        font-size: 0.6rem;
+        color: #00ff41;
+        letter-spacing: 2px;
+        white-space: nowrap;
+        padding: 3px 10px;
+        border: 1px solid rgba(0,255,65,0.3);
+        border-radius: 6px;
+        background: rgba(0,255,65,0.08);
+        flex-shrink: 0;
+      "><i class="fas fa-newspaper" style="margin-left:4px;"></i> ARTICLES</span>
+
+      <div style="
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex: 1;
+        min-width: 0;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      ">
+        <a href="article-roadmap-cybersecurity-2026.html" style="
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          padding: 6px 14px;
+          border-radius: 8px;
+          background: rgba(0,255,65,0.06);
+          border: 1px solid rgba(0,255,65,0.18);
+          text-decoration: none;
+          white-space: nowrap;
+          transition: all 0.25s;
+          flex-shrink: 0;
+        " onmouseover="this.style.borderColor='rgba(0,255,65,0.5)';this.style.background='rgba(0,255,65,0.12)';this.style.transform='translateY(-1px)'" onmouseout="this.style.borderColor='rgba(0,255,65,0.18)';this.style.background='rgba(0,255,65,0.06)';this.style.transform='none'">
+          <i class="fas fa-shield-alt" style="color:#00ff41;font-size:0.8rem;"></i>
+          <span style="font-family:'Cairo',sans-serif;font-size:0.82rem;font-weight:700;color:#fff;">كيف تبدأ في تعلم الأمن السيبراني</span>
+          <i class="fas fa-arrow-left" style="color:rgba(0,255,65,0.4);font-size:0.7rem;"></i>
+        </a>
+
+        <a href="article-soc-blue-team-roadmap-2026.html" style="
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          padding: 6px 14px;
+          border-radius: 8px;
+          background: rgba(0,170,255,0.06);
+          border: 1px solid rgba(0,170,255,0.18);
+          text-decoration: none;
+          white-space: nowrap;
+          transition: all 0.25s;
+          flex-shrink: 0;
+        " onmouseover="this.style.borderColor='rgba(0,170,255,0.5)';this.style.background='rgba(0,170,255,0.12)';this.style.transform='translateY(-1px)'" onmouseout="this.style.borderColor='rgba(0,170,255,0.18)';this.style.background='rgba(0,170,255,0.06)';this.style.transform='none'">
+          <i class="fas fa-user-shield" style="color:#00aaff;font-size:0.8rem;"></i>
+          <span style="font-family:'Cairo',sans-serif;font-size:0.82rem;font-weight:700;color:#fff;">كيف تصبح محلل SOC محترف</span>
+          <i class="fas fa-arrow-left" style="color:rgba(0,170,255,0.4);font-size:0.7rem;"></i>
+        </a>
+
+        <a href="article-top-10-ethical-hacking-tools-2026.html" style="
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          padding: 6px 14px;
+          border-radius: 8px;
+          background: rgba(255,100,0,0.06);
+          border: 1px solid rgba(255,100,0,0.18);
+          text-decoration: none;
+          white-space: nowrap;
+          transition: all 0.25s;
+          flex-shrink: 0;
+        " onmouseover="this.style.borderColor='rgba(255,100,0,0.5)';this.style.background='rgba(255,100,0,0.12)';this.style.transform='translateY(-1px)'" onmouseout="this.style.borderColor='rgba(255,100,0,0.18)';this.style.background='rgba(255,100,0,0.06)';this.style.transform='none'">
+          <i class="fas fa-tools" style="color:#ff6600;font-size:0.8rem;"></i>
+          <span style="font-family:'Cairo',sans-serif;font-size:0.82rem;font-weight:700;color:#fff;">أفضل 10 أدوات للهاكر الأخلاقي</span>
+          <i class="fas fa-arrow-left" style="color:rgba(255,100,0,0.4);font-size:0.7rem;"></i>
+        </a>
+
+        <a href="article-bug-bounty-guide-2026.html" style="
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          padding: 6px 14px;
+          border-radius: 8px;
+          background: rgba(255,100,0,0.06);
+          border: 1px solid rgba(255,100,0,0.18);
+          text-decoration: none;
+          white-space: nowrap;
+          transition: all 0.25s;
+          flex-shrink: 0;
+        " onmouseover="this.style.borderColor='rgba(255,100,0,0.5)';this.style.background='rgba(255,100,0,0.12)';this.style.transform='translateY(-1px)'" onmouseout="this.style.borderColor='rgba(255,100,0,0.18)';this.style.background='rgba(255,100,0,0.06)';this.style.transform='none'">
+          <i class="fas fa-bug" style="color:#ff6600;font-size:0.8rem;"></i>
+          <span style="font-family:'Cairo',sans-serif;font-size:0.82rem;font-weight:700;color:#fff;">دليل Bug Bounty للمبتدئين</span>
+          <i class="fas fa-arrow-left" style="color:rgba(255,100,0,0.4);font-size:0.7rem;"></i>
+        </a>
+
+        <a href="article-ctf-guide-2026.html" style="
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          padding: 6px 14px;
+          border-radius: 8px;
+          background: rgba(0,170,255,0.06);
+          border: 1px solid rgba(0,170,255,0.18);
+          text-decoration: none;
+          white-space: nowrap;
+          transition: all 0.25s;
+          flex-shrink: 0;
+        " onmouseover="this.style.borderColor='rgba(0,170,255,0.5)';this.style.background='rgba(0,170,255,0.12)';this.style.transform='translateY(-1px)'" onmouseout="this.style.borderColor='rgba(0,170,255,0.18)';this.style.background='rgba(0,170,255,0.06)';this.style.transform='none'">
+          <i class="fas fa-flag" style="color:#00aaff;font-size:0.8rem;"></i>
+          <span style="font-family:'Cairo',sans-serif;font-size:0.82rem;font-weight:700;color:#fff;">دليل CTF للمبتدئين 2026</span>
+          <i class="fas fa-arrow-left" style="color:rgba(0,170,255,0.4);font-size:0.7rem;"></i>
+        </a>
+      </div>
+
+      <a href="articles.html" style="
+        font-family: 'Cairo', sans-serif;
+        font-size: 0.72rem;
+        color: rgba(255,255,255,0.4);
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: color 0.2s;
+      " onmouseover="this.style.color='rgba(0,255,65,0.8)'" onmouseout="this.style.color='rgba(255,255,255,0.4)'">
+        الكل <i class="fas fa-chevron-left" style="font-size:0.6rem;"></i>
+      </a>
+    </div>
+  </div>
+  
+  <!-- STATS -->
+  <section class="stats-section">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-icon">💻</span>
+        <span id="stat-commands" class="stat-number" data-count="500" data-suffix="">500</span>
+        <span class="stat-label">أمر موثق</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">📚</span>
+        <span id="stat-lessons" class="stat-number" data-count="100" data-suffix="">100</span>
+        <span class="stat-label">درس تعليمي</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">🔧</span>
+        <span id="stat-tools" class="stat-number" data-count="500" data-suffix="">500</span>
+        <span class="stat-label">أداة مشروحة</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">🎯</span>
+        <span id="stat-scenarios" class="stat-number" data-count="71" data-suffix="">71</span>
+        <span class="stat-label">سيناريو تطبيقي</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">🏆</span>
+        <span id="stat-tracks" class="stat-number" data-count="12" data-suffix="">12</span>
+        <span class="stat-label">مسار تعليمي</span>
+      </div>
+    </div>
+  </section>
+
+
+  
+  <!-- FEATURES -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-tag">FEATURES</span>
+      <h2 class="section-title">لماذا <span class="highlight">Kali Academy</span>؟</h2>
+      <p class="section-desc">كل ما تحتاجه لتعلم الأمن السيبراني واختبار الاختراق في مكان واحد</p>
+    </div>
+    
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3 class="feature-title">قاعدة بيانات ضخمة للأوامر</h3>
+        <p class="feature-desc">أكثر من 500 أمر مصنف ومشروح بالتفصيل مع أمثلة تطبيقية وإمكانية البحث والفلترة حسب الفئة.</p>
+        <a href="commands.html" class="feature-link">استكشف الأوامر <i class="fas fa-arrow-left"></i></a>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon">🎓</div>
+        <h3 class="feature-title">دروس تعليمية شاملة</h3>
+        <p class="feature-desc">شروحات مفصلة لكل أداة ومفهوم في كالي لينكس، من المبتدئ للمحترف، بأسلوب عربي واضح.</p>
+        <a href="tutorials.html" class="feature-link">عرض الدروس <i class="fas fa-arrow-left"></i></a>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon">🗺️</div>
+        <h3 class="feature-title">سيناريوهات تطبيقية مفصلة</h3>
+        <p class="feature-desc">دليل خطوة بخطوة لكل سيناريو — من التثبيت وضبط الشبكة حتى اختبارات الاختراق المتقدمة.</p>
+        <a href="steps.html" class="feature-link">عرض السيناريوهات <i class="fas fa-arrow-left"></i></a>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon">🛠️</div>
+        <h3 class="feature-title">دليل الأدوات المتكامل</h3>
+        <p class="feature-desc">شرح شامل لأشهر أدوات الأمن السيبراني: Nmap, Metasploit, Burp Suite, Wireshark وغيرها — 100 أداة موثقة بشرح مفصل.</p>
+        <a href="tools.html" class="feature-link">عرض الأدوات <i class="fas fa-arrow-left"></i></a>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon">🔍</div>
+        <h3 class="feature-title">بحث ذكي وسريع</h3>
+        <p class="feature-desc">ابحث عن أي أمر أو أداة أو درس بسرعة فائقة مع إمكانية الفلترة حسب الفئة والمستوى.</p>
+        <a href="commands.html" class="feature-link">جرب البحث <i class="fas fa-arrow-left"></i></a>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon">📋</div>
+        <h3 class="feature-title">نسخ الأوامر بنقرة</h3>
+        <p class="feature-desc">انسخ أي أمر بنقرة واحدة وطبقه مباشرة في الطرفية. تصميم مُحسَّن للعمل الفعلي.</p>
+        <a href="commands.html" class="feature-link">جرب الآن <i class="fas fa-arrow-left"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="section" style="padding-top: 0;">
+    <div class="section-header">
+      <span class="section-tag">CATEGORIES</span>
+      <h2 class="section-title">تصفح حسب <span class="highlight">الفئة</span></h2>
+    </div>
+    
+    <div class="categories-grid">
+      <a href="commands.html?cat=network" class="category-card">
+        <span class="category-icon">🌐</span>
+        <span class="category-name">شبكات</span>
+        <span class="category-count">420+ أمر</span>
+      </a>
+      <a href="commands.html?cat=pentest" class="category-card">
+        <span class="category-icon">🎯</span>
+        <span class="category-name">اختبار الاختراق</span>
+        <span class="category-count">380+ أمر</span>
+      </a>
+      <a href="commands.html?cat=forensics" class="category-card">
+        <span class="category-icon">🔬</span>
+        <span class="category-name">التحقيق الجنائي</span>
+        <span class="category-count">290+ أمر</span>
+      </a>
+      <a href="commands.html?cat=crypto" class="category-card">
+        <span class="category-icon">🔐</span>
+        <span class="category-name">التشفير</span>
+        <span class="category-count">250+ أمر</span>
+      </a>
+      <a href="commands.html?cat=web" class="category-card">
+        <span class="category-icon">🕸️</span>
+        <span class="category-name">اختبار الويب</span>
+        <span class="category-count">310+ أمر</span>
+      </a>
+      <a href="commands.html?cat=wireless" class="category-card">
+        <span class="category-icon">📡</span>
+        <span class="category-name">الشبكات اللاسلكية</span>
+        <span class="category-count">180+ أمر</span>
+      </a>
+      <a href="commands.html?cat=exploit" class="category-card">
+        <span class="category-icon">💥</span>
+        <span class="category-name">الاستغلال</span>
+        <span class="category-count">200+ أمر</span>
+      </a>
+      <a href="commands.html?cat=recon" class="category-card">
+        <span class="category-icon">👁️</span>
+        <span class="category-name">الاستطلاع</span>
+        <span class="category-count">220+ أمر</span>
+      </a>
+      <a href="commands.html?cat=password" class="category-card">
+        <span class="category-icon">🔑</span>
+        <span class="category-name">كسر كلمات المرور</span>
+        <span class="category-count">160+ أمر</span>
+      </a>
+      <a href="commands.html?cat=malware" class="category-card">
+        <span class="category-icon">🦠</span>
+        <span class="category-name">تحليل البرمجيات</span>
+        <span class="category-count">190+ أمر</span>
+      </a>
+      <a href="commands.html?cat=linux" class="category-card">
+        <span class="category-icon">🐧</span>
+        <span class="category-name">لينكس الأساسي</span>
+        <span class="category-count">350+ أمر</span>
+      </a>
+      <a href="commands.html?cat=system" class="category-card">
+        <span class="category-icon">⚙️</span>
+        <span class="category-name">إدارة النظام</span>
+        <span class="category-count">280+ أمر</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- QUICK START -->
+  <section class="section" style="padding-top: 0;">
+    <div class="section-header">
+      <span class="section-tag">QUICK START</span>
+      <h2 class="section-title">ابدأ <span class="highlight">رحلتك</span> الآن</h2>
+      <p class="section-desc">اختر مستواك وابدأ التعلم من الصفر حتى الاحتراف</p>
+    </div>
+    
+    <div class="features-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+      <div class="feature-card" style="border-top: 3px solid var(--primary); cursor: pointer;" onclick="location.href='tutorials.html?level=beginner'">
+        <div class="feature-icon" style="background: rgba(0,255,65,0.2);">🌱</div>
+        <h3 class="feature-title">مبتدئ</h3>
+        <p class="feature-desc">لم تجرب لينكس من قبل؟ ابدأ من هنا — تثبيت كالي، أوامر الأساسية، التنقل في الملفات.</p>
+        <div class="progress-bar" style="margin-top: 1rem;">
+          <div class="progress-fill" style="width: 100%;"></div>
+        </div>
+        <span style="font-size: 0.8rem; color: var(--primary); font-family: 'Share Tech Mono';">50 درس متاح</span>
+      </div>
+      
+      <div class="feature-card" style="border-top: 3px solid var(--warning); cursor: pointer;" onclick="location.href='tutorials.html?level=intermediate'">
+        <div class="feature-icon" style="background: rgba(255,204,0,0.2);">⚡</div>
+        <h3 class="feature-title">متوسط</h3>
+        <p class="feature-desc">تعرف على لينكس؟ تعلم Nmap, Metasploit, Burp Suite وأساسيات اختبار الاختراق.</p>
+        <div class="progress-bar" style="margin-top: 1rem;">
+          <div class="progress-fill" style="width: 100%; background: linear-gradient(90deg, var(--warning), #ff8800);"></div>
+        </div>
+        <span style="font-size: 0.8rem; color: var(--warning); font-family: 'Share Tech Mono';">80 درس متاح</span>
+      </div>
+      
+      <div class="feature-card" style="border-top: 3px solid var(--accent); cursor: pointer;" onclick="location.href='tutorials.html?level=advanced'">
+        <div class="feature-icon" style="background: rgba(255,0,128,0.2);">💀</div>
+        <h3 class="feature-title">متقدم</h3>
+        <p class="feature-desc">للمحترفين — تطوير Exploits, تحليل البرمجيات الخبيثة, Bug Bounty, Red Team Operations.</p>
+        <div class="progress-bar" style="margin-top: 1rem;">
+          <div class="progress-fill" style="width: 100%; background: linear-gradient(90deg, var(--accent), #cc0066);"></div>
+        </div>
+        <span style="font-size: 0.8rem; color: var(--accent); font-family: 'Share Tech Mono';">70 درس متاح</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED TUTORIALS -->
+  <section class="section" style="padding-top: 0;">
+    <div class="section-header">
+      <span class="section-tag">FEATURED</span>
+      <h2 class="section-title">أبرز <span class="highlight">الدروس</span></h2>
+    </div>
+    
+    <div class="tutorial-grid">
+      <div class="tutorial-card" onclick="location.href='tutorials.html#nmap'">
+        <div class="tutorial-thumb" style="background: linear-gradient(135deg, #041628, rgba(0,255,65,0.15));">
+          <span>🗺️</span>
+          <span class="tutorial-level level-beginner">مبتدئ</span>
+        </div>
+        <div class="tutorial-info">
+          <span class="tutorial-category">NETWORK SCANNING</span>
+          <h3 class="tutorial-title">Nmap - فن مسح الشبكات</h3>
+          <p class="tutorial-desc">تعلم كيف تستخدم Nmap لاكتشاف الأجهزة، المنافذ المفتوحة، وإصدارات الخدمات على الشبكة.</p>
+          <div class="tutorial-meta">
+            <span><i class="fas fa-clock"></i> 45 دقيقة</span>
+            <span><i class="fas fa-terminal"></i> 120 أمر</span>
+            <span class="badge badge-success">مجاني</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="tutorial-card" onclick="location.href='tutorials.html#metasploit'">
+        <div class="tutorial-thumb" style="background: linear-gradient(135deg, #041628, rgba(255,0,128,0.15));">
+          <span>💥</span>
+          <span class="tutorial-level level-intermediate">متوسط</span>
+        </div>
+        <div class="tutorial-info">
+          <span class="tutorial-category">EXPLOITATION</span>
+          <h3 class="tutorial-title">Metasploit Framework - الدليل الشامل</h3>
+          <p class="tutorial-desc">من البداية حتى الاحتراف — استخدام Metasploit للبحث عن الثغرات وتطبيق الاستغلال.</p>
+          <div class="tutorial-meta">
+            <span><i class="fas fa-clock"></i> 90 دقيقة</span>
+            <span><i class="fas fa-terminal"></i> 200 أمر</span>
+            <span class="badge badge-warning">متوسط</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="tutorial-card" onclick="location.href='tutorials.html#burpsuite'">
+        <div class="tutorial-thumb" style="background: linear-gradient(135deg, #041628, rgba(0,255,255,0.15));">
+          <span>🕸️</span>
+          <span class="tutorial-level level-intermediate">متوسط</span>
+        </div>
+        <div class="tutorial-info">
+          <span class="tutorial-category">WEB SECURITY</span>
+          <h3 class="tutorial-title">Burp Suite - اختبار أمان تطبيقات الويب</h3>
+          <p class="tutorial-desc">تعلم اعتراض الطلبات، اكتشاف XSS, SQLi وثغرات OWASP Top 10 باستخدام Burp Suite.</p>
+          <div class="tutorial-meta">
+            <span><i class="fas fa-clock"></i> 60 دقيقة</span>
+            <span><i class="fas fa-terminal"></i> 80 أمر</span>
+            <span class="badge badge-warning">متوسط</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div style="text-align: center; margin-top: 2rem;">
+      <a href="tutorials.html" class="btn btn-secondary">
+        <i class="fas fa-book-open"></i>
+        عرض جميع الدروس
+      </a>
+    </div>
+  </section>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">KALI ACADEMY</div>
+      <p class="footer-tagline">منصتك الشاملة لتعلم الأمن السيبراني واختبار الاختراق باستخدام كالي لينكس.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">روابط سريعة</div>
+      <ul class="footer-links">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="commands.html">قاعدة الأوامر</a></li>
+        <li><a href="tutorials.html">الدروس</a></li>
+        <li><a href="steps.html">السيناريوهات التطبيقية</a></li>
+        <li><a href="tools.html">الأدوات</a></li>
+        <li><a href="articles.html">المقالات</a></li>
+        <li><a href="terminal.html" style="color:#0ff;">💻 Terminal</a></li>
+        <li><a href="disclaimer-owner.html" style="color:#ff6060;">⚠️ إخلاء المسؤولية</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">الفئات</div>
+      <ul class="footer-links">
+        <li><a href="commands.html?cat=network">الشبكات</a></li>
+        <li><a href="commands.html?cat=web">أمان الويب</a></li>
+        <li><a href="commands.html?cat=pentest">اختبار الاختراق</a></li>
+        <li><a href="commands.html?cat=forensics">التحقيق الجنائي</a></li>
+        <li><a href="commands.html?cat=wireless">الشبكات اللاسلكية</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">المستويات</div>
+      <ul class="footer-links">
+        <li><a href="tutorials.html?level=beginner">المبتدئين</a></li>
+        <li><a href="tutorials.html?level=intermediate">المتوسطين</a></li>
+        <li><a href="tutorials.html?level=advanced">المتقدمين</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>⚠️ هذا الموقع للأغراض التعليمية فقط. استخدم المعرفة بمسؤولية وبطريقة قانونية وأخلاقية.</span>
+    <br><br>
+    <span>© 2026 Kali Academy — تعلم الأمن السيبراني بطريقة احترافية</span>
+  </div>
+</footer>
+
+<!-- Optimized scripts -->
+<script defer src="js/matrix.js"></script>
+<script defer src="js/main.js"></script>
+<script>
+var HOMEPAGE_STATS = {
+  commands: 0,
+  lessons: 0,
+  tools: 0,
+  scenarios: 0,
+  tracks: 12
+};
+
+function updateStatElement(id, value) {
+  const element = document.getElementById(id);
+  if (!element) return;
+  element.setAttribute('data-count', String(value));
+  element.setAttribute('data-suffix', '');
+  element.textContent = Number(value).toLocaleString();
+}
+
+function updateHeroCounts(stats) {
+  var heroCommands = document.getElementById('hero-count-commands');
+  var heroLessons = document.getElementById('hero-count-lessons');
+  var heroTools = document.getElementById('hero-count-tools');
+  if (heroCommands) heroCommands.textContent = Number(stats.commands).toLocaleString();
+  if (heroLessons) heroLessons.textContent = Number(stats.lessons).toLocaleString();
+  if (heroTools) heroTools.textContent = Number(stats.tools).toLocaleString();
+}
+
+function animateStatsCounters() {
+  document.querySelectorAll('.stat-number[data-count]').forEach(function(el) {
+    var target = parseInt(el.getAttribute('data-count')) || 0;
+    var suffix = el.getAttribute('data-suffix') || '';
+    if (target <= 0) { el.textContent = '0' + suffix; return; }
+    var duration = 1500;
+    var startTime = null;
+    function step(timestamp) {
+      if (!startTime) startTime = timestamp;
+      var progress = Math.min((timestamp - startTime) / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      var current = Math.floor(eased * target);
+      el.textContent = current.toLocaleString() + suffix;
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        el.textContent = target.toLocaleString() + suffix;
+      }
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+function applyStats(s) {
+  updateStatElement('stat-commands', s.commands);
+  updateStatElement('stat-lessons', s.lessons);
+  updateStatElement('stat-tools', s.tools);
+  updateStatElement('stat-scenarios', s.scenarios);
+  updateStatElement('stat-tracks', s.tracks);
+  updateHeroCounts(s);
+}
+
+function loadDynamicStats() {
+  Promise.all([
+    fetch('tutorials.html').then(function(r){return r.text()}).then(function(t){
+      var m = t.match(/\bid:\s*\d+,\s*title:/g); return m ? m.length : 101;
+    }).catch(function(){return 101}),
+    fetch('tools.html').then(function(r){return r.text()}).then(function(t){
+      var m = t.match(/\bid:\s*\d+,\s*name:/g); return m ? m.length : 106;
+    }).catch(function(){return 106}),
+    fetch('steps.html').then(function(r){return r.text()}).then(function(t){
+      var m = t.match(/\bid:\s*\d+,[\s\S]*?title:/g); return m ? m.length : 71;
+    }).catch(function(){return 71})
+  ]).then(function(counts) {
+    HOMEPAGE_STATS.lessons = counts[0];
+    HOMEPAGE_STATS.tools = counts[1];
+    HOMEPAGE_STATS.scenarios = counts[2];
+    HOMEPAGE_STATS.commands = 500;
+    applyStats(HOMEPAGE_STATS);
+    try { localStorage.setItem('kali_stats', JSON.stringify(HOMEPAGE_STATS)); } catch(e){}
+  }).catch(function(){ applyStats(HOMEPAGE_STATS); });
+}
+
+(function initStats() {
+  try {
+    var cached = JSON.parse(localStorage.getItem('kali_stats'));
+    if (cached && cached.lessons > 0) HOMEPAGE_STATS = cached;
+  } catch(e) {}
+  applyStats(HOMEPAGE_STATS);
+})();
+
+window.addEventListener('load', function() {
+  loadDynamicStats();
+  var statsSection = document.querySelector('.stats-section');
+  if (statsSection && 'IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function(entries) {
+      if (entries[0].isIntersecting) {
+        animateStatsCounters();
+        obs.disconnect();
+      }
+    }, { threshold: 0.2 });
+    obs.observe(statsSection);
+  } else {
+    animateStatsCounters();
+  }
+});
+
+// Terminal typing demo
+const commands = [
+  { cmd: 'nmap -sV -p 1-65535 192.168.1.0/24', delay: 800, output: 'Scanning 256 hosts... [████████████] 100%\n<span style="color:var(--primary)">Nmap scan report for 192.168.1.1\nPORT    STATE  SERVICE  VERSION\n22/tcp  open   ssh      OpenSSH 8.4\n80/tcp  open   http     Apache 2.4.51\n443/tcp open   ssl/http Apache 2.4.51</span>' },
+  { cmd: 'nikto -h http://target.example.com', delay: 1000, output: '<span style="color:var(--warning)">+ Server: Apache/2.4.51\n+ XSS: /search.php?q=[XSS_PAYLOAD]\n+ SQL: /login.php?user=admin--</span>' },
+  { cmd: 'hydra -l admin -P /usr/share/wordlists/rockyou.txt ssh://192.168.1.50', delay: 800, output: '<span style="color:var(--primary)">[22][ssh] host: 192.168.1.50  login: admin  password: password123</span>' },
+];
+
+let cmdIndex = 0;
+let charIndex = 0;
+let typingTimer;
+
+function runTerminalDemo() {
+  const cmdEl = document.getElementById('typing-cmd');
+  const outputEl = document.getElementById('terminal-output');
+  const cursorEl = document.getElementById('typing-cursor');
+  if (!cmdEl) return;
+  
+  const current = commands[cmdIndex % commands.length];
+  const cmd = current.cmd;
+  
+  charIndex = 0;
+  cmdEl.textContent = '';
+  
+  function typeChar() {
+    if (charIndex < cmd.length) {
+      cmdEl.textContent += cmd[charIndex];
+      charIndex++;
+      typingTimer = setTimeout(typeChar, 50 + Math.random() * 30);
+    } else {
+      cursorEl.style.display = 'none';
+      setTimeout(() => {
+        const line = document.createElement('div');
+        line.innerHTML = `<div class="terminal-line" style="margin-top:4px;"><span class="terminal-output">${current.output}</span></div>`;
+        outputEl.appendChild(line);
+        if (outputEl.children.length > 3) {
+          outputEl.removeChild(outputEl.children[0]);
+        }
+        cmdIndex++;
+        setTimeout(() => {
+          cmdEl.textContent = '';
+          cursorEl.style.display = '';
+          charIndex = 0;
+          runTerminalDemo();
+        }, current.delay);
+      }, 500);
+    }
+  }
+  
+  typeChar();
+}
+
+setTimeout(runTerminalDemo, 1500);
+</script>
+</body>
+</html>
